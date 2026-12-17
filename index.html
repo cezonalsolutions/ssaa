@@ -1,0 +1,904 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cezonal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #ffffff;
+    color: #111111;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* CEZONAL NAVIGATION */
+
+.cz-header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    z-index: 1000;
+}
+
+.cz-navbar {
+    width: 85.5%;
+    max-width: 1600px;
+    height: 88px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cz-logo {
+    color: #111111;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -2.6px;
+    line-height: 1;
+    text-decoration: none;
+}
+
+/* NAVIGATION LINKS */
+
+.cz-nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(25px, 3.4vw, 55px);
+    list-style: none;
+}
+
+.cz-nav-links a {
+    position: relative;
+    display: inline-block;
+    padding: 8px 0;
+    font-size: 17px;
+    font-weight: 400;
+    color: #111111;
+    text-decoration: none;
+}
+
+/* HOME ACTIVE BLUE UNDERLINE */
+
+.cz-nav-links a.cz-active::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background: #2563eb;
+}
+
+/* MOBILE THREE LINE MENU */
+
+.cz-menu-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.cz-menu-btn span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background: #111111;
+    border-radius: 4px;
+    transition: transform .25s ease,
+                opacity .25s ease;
+}
+
+.cz-menu-btn.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.cz-menu-btn.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.cz-menu-btn.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* MAIN MISSION SECTION */
+
+.cz-mission {
+    --grid-x: 50%;
+    --grid-y: 35%;
+
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: calc(100svh - 88px);
+    padding: clamp(65px, 7.2vw, 130px) 0 40px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+/* INTERACTIVE GRID */
+
+.cz-mission-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            to right,
+            #cbd3dd 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            to bottom,
+            #cbd3dd 1px,
+            transparent 1px
+        );
+
+    background-size: 87px 65px;
+    background-position: center center;
+
+    -webkit-mask-image: radial-gradient(
+        ellipse 440px 270px
+        at var(--grid-x) var(--grid-y),
+        #000000 0%,
+        rgba(0,0,0,.75) 35%,
+        rgba(0,0,0,.2) 75%,
+        transparent 100%
+    );
+
+    mask-image: radial-gradient(
+        ellipse 440px 270px
+        at var(--grid-x) var(--grid-y),
+        #000000 0%,
+        rgba(0,0,0,.75) 35%,
+        rgba(0,0,0,.2) 75%,
+        transparent 100%
+    );
+}
+
+.cz-mission-inner {
+    width: 85.5%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* MAIN TWO LINE HEADING */
+
+.cz-mission-title {
+    position: relative;
+    font-size: clamp(30px, 7.05vw, 132px);
+    font-weight: 400;
+    line-height: 1.48;
+    letter-spacing: -0.045em;
+    color: #111111;
+    text-align: left;
+}
+
+.cz-mission-title span {
+    display: block;
+    white-space: nowrap;
+}
+
+/* FOUNDER NOTE */
+
+.cz-founder-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: clamp(45px, 6vw, 100px);
+    padding-right: 12%;
+}
+
+.cz-founder-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+/* UPDATED SMALLER FOUNDER PHOTO */
+
+.cz-founder-photo {
+    width: 70px;
+    height: 94px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: #eeeeee;
+}
+
+.cz-founder-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: grayscale(100%);
+}
+
+/* UPDATED FOUNDER TEXT */
+
+.cz-founder-text {
+    padding-top: 1px;
+}
+
+.cz-founder-text h2 {
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.4px;
+}
+
+.cz-founder-text h2 span {
+    display: block;
+}
+
+/* UPDATED SMALLER READ MORE */
+
+.cz-founder-read {
+    position: relative;
+    display: inline-block;
+    margin-top: 9px;
+    padding-bottom: 5px;
+    color: #111111;
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid #cccccc;
+    transition: border-color .2s ease;
+}
+
+.cz-founder-read:hover {
+    border-color: #111111;
+}
+
+/* BOTTOM LEFT CIRCULAR ARROW */
+
+.cz-scroll-row {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 2px;
+}
+
+.cz-scroll-down {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    padding: 0;
+
+    border: 1.8px solid #111111;
+    border-radius: 50%;
+
+    background: transparent;
+    color: #111111;
+
+    cursor: pointer;
+    box-shadow: none;
+
+    appearance: none;
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: transparent;
+
+    touch-action: manipulation;
+    user-select: none;
+}
+
+/* NO BLACK BACKGROUND ON TAP */
+
+.cz-scroll-down:hover,
+.cz-scroll-down:active,
+.cz-scroll-down:focus {
+    background: transparent;
+    color: #111111;
+    box-shadow: none;
+}
+
+.cz-scroll-down:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 4px;
+}
+
+.cz-scroll-down svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+    stroke-width: 2.5;
+    pointer-events: none;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+    .cz-navbar {
+        width: 90%;
+        height: 76px;
+    }
+
+    .cz-logo {
+        font-size: 36px;
+    }
+
+    .cz-menu-btn {
+        display: flex;
+    }
+
+    .cz-nav-links {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+
+        background: #ffffff;
+        padding: 25px 5% 35px;
+
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        border-bottom: 1px solid #eeeeee;
+
+        transition: opacity .25s ease,
+                    visibility .25s ease,
+                    transform .25s ease;
+    }
+
+    .cz-nav-links.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .cz-nav-links a {
+        font-size: 21px;
+    }
+
+    .cz-mission {
+        min-height: calc(100svh - 76px);
+        padding-top: 90px;
+    }
+
+    .cz-mission-inner {
+        width: 90%;
+    }
+
+    .cz-mission-title {
+        font-size: 7.4vw;
+    }
+
+    .cz-founder-row {
+        padding-right: 4%;
+        margin-top: 70px;
+    }
+
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .cz-navbar {
+        width: 90%;
+        height: 70px;
+    }
+
+    .cz-logo {
+        font-size: 34px;
+        letter-spacing: -2px;
+    }
+
+    .cz-nav-links {
+        top: 70px;
+    }
+
+    .cz-mission {
+        min-height: calc(100svh - 70px);
+        padding: 85px 0 30px;
+    }
+
+    .cz-mission-inner {
+        width: 90%;
+    }
+
+    .cz-mission-title {
+        font-size: 7.4vw;
+        line-height: 1.5;
+        letter-spacing: -0.045em;
+    }
+
+    .cz-mission-grid {
+        background-size: 48px 42px;
+
+        -webkit-mask-image: radial-gradient(
+            ellipse 190px 180px
+            at var(--grid-x) var(--grid-y),
+            #000000 0%,
+            rgba(0,0,0,.5) 45%,
+            transparent 100%
+        );
+
+        mask-image: radial-gradient(
+            ellipse 190px 180px
+            at var(--grid-x) var(--grid-y),
+            #000000 0%,
+            rgba(0,0,0,.5) 45%,
+            transparent 100%
+        );
+    }
+
+    .cz-founder-row {
+        margin-top: 65px;
+        padding-right: 0;
+    }
+
+    .cz-founder-card {
+        gap: 12px;
+    }
+
+    /* SMALLER MOBILE FOUNDER IMAGE */
+
+    .cz-founder-photo {
+        width: 56px;
+        height: 75px;
+    }
+
+    /* SMALLER MOBILE FOUNDER TEXT */
+
+    .cz-founder-text h2 {
+        font-size: 14px;
+        letter-spacing: -0.2px;
+        line-height: 1.4;
+    }
+
+    .cz-founder-read {
+        font-size: 14px;
+        margin-top: 7px;
+        padding-bottom: 4px;
+    }
+
+    .cz-scroll-row {
+        margin-top: 15px;
+    }
+
+    .cz-scroll-down {
+        width: 30px;
+        height: 30px;
+        border-width: 1.8px;
+    }
+
+    .cz-scroll-down svg {
+        width: 16px;
+        height: 16px;
+        stroke-width: 2.5;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        transition: none !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- CEZONAL NAVBAR -->
+
+<header class="cz-header">
+
+    <nav class="cz-navbar" aria-label="Main navigation">
+
+        <a href="/" class="cz-logo">cezonal</a>
+
+        <ul class="cz-nav-links" id="czNavLinks">
+
+            <li>
+                <a href="/"
+                   class="cz-active"
+                   aria-current="page">Home</a>
+            </li>
+
+            <li><a href="/culture">Culture</a></li>
+
+            <li><a href="/careers">Careers</a></li>
+
+            <li>
+                <a href="/investor-relations">Investors</a>
+            </li>
+
+            <li>
+                <a href="/investor-relations/impact">Impact</a>
+            </li>
+
+            <li><a href="/contact">Contact</a></li>
+
+        </ul>
+
+        <button class="cz-menu-btn"
+                id="czMenuBtn"
+                type="button"
+                aria-label="Open menu"
+                aria-expanded="false"
+                aria-controls="czNavLinks">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </nav>
+
+</header>
+
+<main>
+
+    <!-- MISSION SECTION -->
+
+    <section class="cz-mission" id="czMission">
+
+        <div class="cz-mission-grid"
+             aria-hidden="true"></div>
+
+        <div class="cz-mission-inner">
+
+            <h1 class="cz-mission-title">
+
+                <span>Cezonal isn’t just a name.</span>
+
+                <span>It’s a mission statement.</span>
+
+            </h1>
+
+            <!-- UPDATED FOUNDER NOTE -->
+
+            <div class="cz-founder-row">
+
+                <div class="cz-founder-card">
+
+                    <div class="cz-founder-photo">
+
+                        <img src="founder.webp"
+                             alt="">
+
+                    </div>
+
+                    <div class="cz-founder-text">
+
+                        <h2>
+
+                            <span>A note from our Founder,</span>
+
+                            <span>Sundar Reddy</span>
+
+                        </h2>
+
+                        <a href="/letter"
+                           class="cz-founder-read">
+
+                            Read more
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CIRCULAR DOWN ARROW -->
+
+            <div class="cz-scroll-row">
+
+                <button class="cz-scroll-down"
+                        id="czScrollDown"
+                        type="button"
+                        aria-label="Scroll to next section">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2.5"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M5 9L12 16L19 9"/>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- NEXT SECTION -->
+
+    <section id="czNextSection"></section>
+
+</main>
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const czMenuBtn =
+    document.getElementById('czMenuBtn');
+
+const czNavLinks =
+    document.getElementById('czNavLinks');
+
+function czCloseMenu() {
+
+    czMenuBtn.classList.remove('active');
+    czNavLinks.classList.remove('active');
+
+    czMenuBtn.setAttribute(
+        'aria-expanded', 'false'
+    );
+
+    czMenuBtn.setAttribute(
+        'aria-label', 'Open menu'
+    );
+
+}
+
+czMenuBtn.addEventListener('click', function () {
+
+    const isOpen =
+        czMenuBtn.classList.toggle('active');
+
+    czNavLinks.classList.toggle(
+        'active', isOpen
+    );
+
+    czMenuBtn.setAttribute(
+        'aria-expanded', String(isOpen)
+    );
+
+    czMenuBtn.setAttribute(
+        'aria-label',
+        isOpen ? 'Close menu' : 'Open menu'
+    );
+
+});
+
+czNavLinks.querySelectorAll('a').forEach(link => {
+
+    link.addEventListener('click', czCloseMenu);
+
+});
+
+document.addEventListener('click', event => {
+
+    if (!event.target.closest('.cz-header')) {
+
+        czCloseMenu();
+
+    }
+
+});
+
+document.addEventListener('keydown', event => {
+
+    if (event.key === 'Escape') {
+
+        czCloseMenu();
+
+    }
+
+});
+
+window.addEventListener('resize', () => {
+
+    if (window.innerWidth > 1000) {
+
+        czCloseMenu();
+
+    }
+
+});
+
+/* INTERACTIVE MOUSE GRID */
+
+(function () {
+
+    const mission =
+        document.getElementById('czMission');
+
+    if (!mission) return;
+
+    let currentX = mission.clientWidth * 0.5;
+    let currentY = mission.clientHeight * 0.35;
+
+    let targetX = currentX;
+    let targetY = currentY;
+
+    let frame = null;
+
+    const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    function renderGrid() {
+
+        mission.style.setProperty(
+            '--grid-x',
+            currentX + 'px'
+        );
+
+        mission.style.setProperty(
+            '--grid-y',
+            currentY + 'px'
+        );
+
+    }
+
+    function animateGrid() {
+
+        currentX += (targetX - currentX) * 0.10;
+        currentY += (targetY - currentY) * 0.10;
+
+        renderGrid();
+
+        const distanceX =
+            Math.abs(targetX - currentX);
+
+        const distanceY =
+            Math.abs(targetY - currentY);
+
+        if (distanceX > 0.1 || distanceY > 0.1) {
+
+            frame = requestAnimationFrame(
+                animateGrid
+            );
+
+        } else {
+
+            currentX = targetX;
+            currentY = targetY;
+
+            renderGrid();
+
+            frame = null;
+
+        }
+
+    }
+
+    function moveGrid(event) {
+
+        const rect =
+            mission.getBoundingClientRect();
+
+        targetX = event.clientX - rect.left;
+        targetY = event.clientY - rect.top;
+
+        if (reducedMotion) {
+
+            currentX = targetX;
+            currentY = targetY;
+
+            renderGrid();
+
+            return;
+
+        }
+
+        if (frame === null) {
+
+            frame = requestAnimationFrame(
+                animateGrid
+            );
+
+        }
+
+    }
+
+    mission.addEventListener(
+        'pointermove',
+        moveGrid
+    );
+
+    mission.addEventListener(
+        'pointerdown',
+        moveGrid
+    );
+
+    /* KEEP LAST ACTIVE MOUSE POSITION */
+
+    window.addEventListener('resize', () => {
+
+        targetX = Math.min(
+            targetX,
+            mission.clientWidth
+        );
+
+        targetY = Math.min(
+            targetY,
+            mission.clientHeight
+        );
+
+        currentX = targetX;
+        currentY = targetY;
+
+        renderGrid();
+
+    });
+
+    renderGrid();
+
+})();
+
+/* SCROLL DOWN BUTTON */
+
+document.getElementById('czScrollDown')
+    .addEventListener('click', function () {
+
+        document.getElementById('czNextSection')
+            .scrollIntoView({
+
+                behavior: window.matchMedia(
+                    '(prefers-reduced-motion: reduce)'
+                ).matches ? 'auto' : 'smooth'
+
+            });
+
+    });
+
+</script>
+
+</body>
+</html>
