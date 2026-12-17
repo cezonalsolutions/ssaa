@@ -533,6 +533,40 @@ button, a {
 
 }
 
+/* OUR BUSINESSES SECTION */
+.cz-businesses-inner {
+    width: 85.5%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 65px 0;
+}
+.cz-businesses-title {
+    font-size: clamp(28px, 3.2vw, 52px);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.3;
+    text-align: left;
+}
+.cz-businesses-title span {
+    position: relative;
+    display: inline-block;
+}
+.cz-businesses-title span::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background: #2563eb;
+}
+@media (max-width: 1000px) {
+    .cz-businesses-inner { width: 90%; }
+}
+@media (max-width: 600px) {
+    .cz-businesses-inner { padding: 40px 0; }
+}
+
 </style>
 
 </head>
@@ -674,7 +708,11 @@ button, a {
 
     <!-- NEXT SECTION -->
 
-    <section id="czNextSection"></section>
+    <section id="czNextSection" aria-labelledby="czBusinessesTitle">
+        <div class="cz-businesses-inner">
+            <h2 class="cz-businesses-title" id="czBusinessesTitle"><span>Our</span> businesses</h2>
+        </div>
+    </section>
 
 </main>
 
