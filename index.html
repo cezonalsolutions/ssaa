@@ -141,10 +141,18 @@ button, a {
 
     position: relative;
     isolation: isolate;
+    contain: paint;
     width: 100%;
     min-height: calc(100svh - 88px);
     padding: clamp(65px, 7.2vw, 130px) 0 40px;
     overflow: hidden;
+    background: #ffffff;
+}
+
+/* Keep the grid strictly inside the mission section. */
+#czNextSection {
+    position: relative;
+    isolation: isolate;
     background: #ffffff;
 }
 
@@ -898,9 +906,6 @@ document.getElementById('czScrollDown')
 
     });
 
-
-
-    
 </script>
 
 </body>
