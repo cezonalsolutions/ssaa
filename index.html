@@ -567,6 +567,20 @@ button, a {
     .cz-businesses-inner { padding: 24px 0 40px; }
 }
 
+
+.cz-businesses-description {
+    margin-top: 22px;
+    font-size: clamp(16px, 1.35vw, 22px);
+    font-weight: 400;
+    line-height: 1.65;
+    color: #333333;
+}
+.cz-businesses-description span { display: block; }
+@media (max-width: 600px) {
+    .cz-businesses-description { margin-top: 16px; font-size: 15px; }
+    .cz-businesses-description span { display: inline; }
+}
+
 </style>
 
 </head>
@@ -709,10 +723,24 @@ button, a {
     <!-- NEXT SECTION -->
 
     <section id="czNextSection" aria-labelledby="czBusinessesTitle">
-        <div class="cz-businesses-inner">
-            <h2 class="cz-businesses-title" id="czBusinessesTitle"><span>Our</span> businesses</h2>
-        </div>
-    </section>
+
+    <div class="cz-businesses-inner">
+
+        <h2 class="cz-businesses-title" id="czBusinessesTitle">
+            <span>Our</span> businesses
+        </h2>
+
+        <p class="cz-businesses-description">
+
+            <span>At the core of Cezonal’s vision lies the collective strength of our businesses, united by a shared purpose and ambition.</span>
+
+            <span>Each brand reflects our commitment to innovation, progress, and excellence.</span>
+
+        </p>
+
+    </div>
+
+</section>
 
 </main>
 
