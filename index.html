@@ -608,6 +608,12 @@ button, a {
 @media(prefers-reduced-motion:reduce){.cz-business-learn::after{transition:none}}
 @media(max-width:600px){.cz-business-learn{font-size:15px;margin-top:15px}}
 
+
+.cz-business-learn { text-decoration: none; }
+.cz-business-learn:focus-visible::after { transform: scaleX(1); }
+.cz-business-brand { cursor: pointer; }
+.cz-brand-cezoo.cz-brand-tapped .cz-business-brand { background: #16a34a; }
+.cz-brand-foodnati.cz-brand-tapped .cz-business-brand { background: #e83e8c; }
 </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
@@ -760,18 +766,18 @@ button, a {
                 </p>
             </div>
             <div class="cz-business-track" id="czBusinessTrack">
-                <a class="cz-business-card cz-brand-cezoo" href="https://cezoo.co.in/">
+                <article class="cz-business-card cz-brand-cezoo">
                     <div class="cz-business-brand"><span class="cz-business-logo">CEZOO</span><span class="cz-business-company">A CEZONAL COMPANY</span></div>
                     <h3>Everyday essentials, delivered smarter</h3>
                     <p>Cezoo brings fresh groceries and everyday essentials to your doorstep, making daily shopping effortless.</p>
-                    <span class="cz-business-learn">Learn more</span>
-                </a>
-                <a class="cz-business-card cz-brand-foodnati" href="https://foodnati.com/">
+                    <a class="cz-business-learn" href="https://cezoo.co.in/">Learn more</a>
+                </article>
+                <article class="cz-business-card cz-brand-foodnati">
                     <div class="cz-business-brand"><span class="cz-business-logo">Foodnati</span><span class="cz-business-company">A CEZONAL COMPANY</span></div>
                     <h3>Connecting people through great food</h3>
                     <p>Foodnati connects people with their favourite local restaurants, making food delivery simple and accessible.</p>
-                    <span class="cz-business-learn">Learn more</span>
-                </a>
+                    <a class="cz-business-learn" href="https://foodnati.com/">Learn more</a>
+                </article>
             </div>
         </div>
     </section>
@@ -1006,6 +1012,17 @@ document.getElementById('czScrollDown')
 
     });
 
+
+/* Touch brand preview: only Learn more navigates. */
+document.querySelectorAll('.cz-business-brand').forEach(brand => {
+    brand.addEventListener('click', () => {
+        if (!window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+        const card = brand.closest('.cz-business-card');
+        const wasActive = card.classList.contains('cz-brand-tapped');
+        document.querySelectorAll('.cz-brand-tapped').forEach(el => el.classList.remove('cz-brand-tapped'));
+        if (!wasActive) card.classList.add('cz-brand-tapped');
+    });
+});
 </script>
 
 
