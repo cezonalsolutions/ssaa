@@ -631,6 +631,24 @@ button, a {
 @media(max-width:1000px) { .cz-vision-inner { width:90%; gap:6%; } }
 @media(max-width:600px) { .cz-vision-section { padding:48px 0; } .cz-vision-inner { grid-template-columns:1fr; gap:32px; } .cz-vision-copy { gap:36px; } .cz-vision-copy h2 { font-size:30px; margin-bottom:24px; } .cz-vision-copy p { font-size:16px; line-height:1.5; } }
 
+
+/* WORKING AT CEZONAL */
+.cz-culture-section { background:#fff; padding:90px 0; }
+.cz-culture-inner { width:85.5%; max-width:1600px; margin:auto; display:grid; grid-template-columns:1fr 1fr; gap:8.5%; align-items:center; }
+.cz-culture-image { display:block; width:100%; padding:0; border:0; background:transparent; cursor:pointer; }
+.cz-culture-image img { display:block; width:100%; aspect-ratio:1.18; object-fit:cover; filter:grayscale(100%); transition:filter .4s ease; }
+@media (hover:hover) and (pointer:fine) { .cz-culture-image:hover img { filter:grayscale(0); } }
+.cz-culture-image.cz-colour img { filter:grayscale(0); }
+.cz-culture-copy h2 { font-size:clamp(30px,3vw,48px); font-weight:600; line-height:1.2; margin:0 0 30px; position:relative; }
+.cz-culture-copy h2::after { content:""; position:absolute; left:0; bottom:-12px; width:70px; height:2px; background:#2563eb; }
+.cz-culture-copy p { color:#454b59; font-size:clamp(17px,1.5vw,24px); line-height:1.4; }
+.cz-culture-link { display:inline-block; margin-top:48px; padding:14px 18px; background:#111; color:#fff; font-size:clamp(16px,1.4vw,21px); font-weight:600; text-decoration:none; transition:background .25s ease; }
+.cz-culture-link:hover { background:#333; }
+.cz-culture-image:focus-visible,.cz-culture-link:focus-visible { outline:2px solid #2563eb; outline-offset:4px; }
+@media(max-width:1000px) { .cz-culture-inner { width:90%; gap:6%; } }
+@media(max-width:600px) { .cz-culture-section { padding:48px 0; } .cz-culture-inner { grid-template-columns:1fr; gap:32px; } .cz-culture-copy { grid-row:1; } .cz-culture-copy h2 { font-size:30px; margin-bottom:24px; } .cz-culture-copy p { font-size:16px; line-height:1.5; } .cz-culture-link { margin-top:24px; } }
+@media(prefers-reduced-motion:reduce) { .cz-culture-image img,.cz-culture-link { transition:none; } }
+
 </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
@@ -808,6 +826,20 @@ button, a {
   </div>
   <button type="button" class="cz-vision-image" aria-label="Toggle image colour" aria-pressed="false"><img src="vision.webp" alt="Cezonal vision for the future" loading="lazy"></button>
  </div>
+</section>
+
+
+<section class="cz-culture-section" aria-labelledby="czCultureTitle">
+    <div class="cz-culture-inner">
+        <button type="button" class="cz-culture-image" aria-label="Toggle image colour" aria-pressed="false">
+            <img src="culture.webp" alt="Team working together at Cezonal" loading="lazy">
+        </button>
+        <div class="cz-culture-copy">
+            <h2 id="czCultureTitle">Working at Cezonal</h2>
+            <p>A place to challenge conventions, embrace curiosity, and grow beyond limits.</p>
+            <a href="/culture" class="cz-culture-link">Learn more about our culture</a>
+        </div>
+    </div>
 </section>
 
 </main>
@@ -1063,6 +1095,15 @@ czVisionImage.addEventListener('click', function () {
  }
 });
 czVisionImage.addEventListener('mouseleave', function () { if(window.matchMedia('(hover: hover) and (pointer: fine)').matches) { this.classList.remove('cz-colour'); this.setAttribute('aria-pressed','false'); } });
+</script>
+<script>
+const czCultureImage = document.querySelector('.cz-culture-image');
+czCultureImage.addEventListener('click', function(event) {
+    if (window.matchMedia('(hover: none), (pointer: coarse)').matches || event.detail === 0) {
+        const active = this.classList.toggle('cz-colour');
+        this.setAttribute('aria-pressed', String(active));
+    }
+});
 </script>
 </body>
 </html>
