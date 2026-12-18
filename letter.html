@@ -151,6 +151,12 @@ button, a {
 .cz-letter-body strong{color:#111}
 @media(max-width:1000px){.cz-letter{width:90%}}
 @media(max-width:600px){.cz-letter{padding:55px 0 48px}.cz-letter-heading{gap:16px;align-items:center}.cz-letter-heading img{width:76px;height:103px}.cz-letter-date{font-size:14px;margin-bottom:12px}.cz-letter h1{font-size:clamp(21px,5.5vw,30px)}.cz-letter-intro{margin-top:35px;padding-bottom:32px}.cz-letter-body{padding-top:32px}.cz-letter-body p{margin-bottom:22px}}
+
+.cz-letter-heading-copy{flex:1;min-width:0;container-type:inline-size}
+.cz-letter-heading-copy h1{font-size:clamp(12px,5.9cqi,50px)}
+.cz-letter-heading-copy h1 span{display:block;white-space:nowrap}
+.cz-letter-heading-copy .cz-letter-date{white-space:nowrap;font-size:clamp(10px,4.5cqi,24px)}
+@media(max-width:600px){.cz-letter-heading-copy h1{font-size:clamp(10px,8.1cqi,30px)}.cz-letter-heading-copy .cz-letter-date{font-size:clamp(10px,6cqi,14px)}}
 </style></head><body>
 <header class="cz-header">
 
@@ -197,7 +203,7 @@ button, a {
 
 </header>
 <main class="cz-letter">
-<header class="cz-letter-heading"><img src="founder.webp" alt="Sundar Reddy"><div><p class="cz-letter-date">18th December 2026</p><h1>A note from our Founder,<br>Sundar Reddy</h1></div></header>
+<header class="cz-letter-heading"><img src="founder.webp" alt="Sundar Reddy"><div class="cz-letter-heading-copy"><p class="cz-letter-date">18th December 2026</p><h1><span>A note from our Founder,</span><span>Sundar Reddy</span></h1></div></header>
 <p class="cz-letter-intro">A letter from Sundar on the purpose behind Cezonal, the businesses we are building, and the future we aspire to create together.</p>
 <article class="cz-letter-body">
 <p>Dear colleagues, partners, customers and well-wishers,</p>
@@ -302,4 +308,6 @@ window.addEventListener('resize', () => {
 });
 
 </script>
-</body></html>
+<script>
+(()=>{const copy=document.querySelector('.cz-letter-heading-copy');const heading=copy.querySelector('h1');const date=copy.querySelector('.cz-letter-date');function fit(){for(const el of [heading,date]){el.style.fontSize='';const base=parseFloat(getComputedStyle(el).fontSize);const lines=el===heading?[...el.children]:[el];const widest=Math.max(...lines.map(line=>{const range=document.createRange();range.selectNodeContents(line);return range.getBoundingClientRect().width;}));if(widest>copy.clientWidth&&copy.clientWidth>0)el.style.fontSize=(base*copy.clientWidth/widest*.98)+'px';}}new ResizeObserver(fit).observe(copy);window.addEventListener('resize',fit);document.fonts?.ready.then(fit);fit();})();
+</script></body></html>
