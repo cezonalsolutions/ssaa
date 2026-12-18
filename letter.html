@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>A note from our Founder | Cezonal</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #ffffff;
+    color: #111111;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* CEZONAL NAVIGATION */
+
+.cz-header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    z-index: 1000;
+}
+
+.cz-navbar {
+    width: 85.5%;
+    max-width: 1600px;
+    height: 88px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cz-logo {
+    color: #111111;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -2.6px;
+    line-height: 1;
+    text-decoration: none;
+}
+
+/* NAVIGATION LINKS */
+
+.cz-nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(25px, 3.4vw, 55px);
+    list-style: none;
+}
+
+.cz-nav-links a {
+    position: relative;
+    display: inline-block;
+    padding: 8px 0;
+    font-size: 17px;
+    font-weight: 400;
+    color: #111111;
+    text-decoration: none;
+}
+
+/* HOME ACTIVE BLUE UNDERLINE */
+
+.cz-nav-links a.cz-active::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background: #2563eb;
+}
+
+/* MOBILE THREE LINE MENU */
+
+.cz-menu-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.cz-menu-btn span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background: #111111;
+    border-radius: 4px;
+    transition: transform .25s ease,
+                opacity .25s ease;
+}
+
+.cz-menu-btn.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.cz-menu-btn.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.cz-menu-btn.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+@media(max-width:1000px){.cz-navbar{width:90%;height:76px}.cz-logo{font-size:36px}.cz-menu-btn{display:flex}.cz-nav-links{position:absolute;top:76px;left:0;right:0;background:#fff;padding:25px 5% 35px;flex-direction:column;align-items:flex-start;gap:22px;opacity:0;visibility:hidden;transform:translateY(-10px);border-bottom:1px solid #eee;transition:opacity .25s ease,visibility .25s ease,transform .25s ease}.cz-nav-links.active{opacity:1;visibility:visible;transform:translateY(0)}.cz-nav-links a{font-size:21px}}
+@media(max-width:600px){.cz-navbar{height:70px}.cz-logo{font-size:34px;letter-spacing:-2px}.cz-nav-links{top:70px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+.cz-footer { background:#f6f7f9; color:#111; }
+.cz-footer-inner { width:85.5%; max-width:1600px; margin:auto; padding:34px 0 38px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; align-items:start; }
+.cz-footer-logo { font-size:40px; font-weight:800; letter-spacing:-2.6px; line-height:1; color:#111; text-decoration:none; width:max-content; }
+.cz-footer-group h2 { font-size:18px; font-weight:600; margin:0 0 10px; }
+.cz-footer-group a { display:block; width:fit-content; color:#646b78; font-size:18px; line-height:1.5; margin:0 0 8px; text-decoration:none; }
+.cz-footer-group a:hover,.cz-footer-legal a:hover { color:#111; text-decoration:none; }
+.cz-footer a:active,.cz-footer a:focus { text-decoration:none; }
+.cz-footer a:focus-visible { outline:2px solid #2563eb; outline-offset:3px; }
+.cz-footer-bottom { background:#fff; }
+.cz-footer-legal { width:85.5%; max-width:1600px; margin:auto; padding:34px 0; display:flex; flex-wrap:wrap; align-items:center; gap:12px 26px; font-size:13px; color:#444; }
+.cz-footer-legal a { color:inherit; text-decoration:none; }
+@media(max-width:1000px){.cz-footer-inner,.cz-footer-legal{width:90%}}
+@media(max-width:600px){.cz-footer-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px;padding:30px 0}.cz-footer-logo{grid-column:1/-1;font-size:34px}.cz-footer-group h2,.cz-footer-group a{font-size:15px}.cz-footer-legal{padding:24px 0;gap:12px 20px;font-size:12px}.cz-footer-legal span{flex-basis:100%}}
+
+
+.cz-letter{width:85.5%;max-width:1600px;margin:auto;padding:clamp(65px,8.5vw,145px) 0 90px}
+.cz-letter-heading{display:flex;align-items:flex-start;gap:35px}
+.cz-letter-heading img{width:132px;height:178px;object-fit:cover;filter:grayscale(100%);flex-shrink:0}
+.cz-letter-date{font-size:clamp(16px,1.5vw,24px);color:#454b59;margin:0 0 32px}
+.cz-letter h1{font-size:clamp(30px,3vw,50px);font-weight:600;line-height:1.25;letter-spacing:-.025em}
+.cz-letter-intro{font-size:clamp(17px,1.5vw,24px);font-weight:600;line-height:1.4;color:#454b59;margin:68px 0 0;padding-bottom:68px;border-bottom:1px solid #d5d5d5}
+.cz-letter-body{padding-top:65px;color:#454b59;font-size:clamp(17px,1.5vw,24px);line-height:1.5}
+.cz-letter-body p{margin:0 0 28px}
+.cz-letter-body strong{color:#111}
+@media(max-width:1000px){.cz-letter{width:90%}}
+@media(max-width:600px){.cz-letter{padding:55px 0 48px}.cz-letter-heading{gap:16px;align-items:center}.cz-letter-heading img{width:76px;height:103px}.cz-letter-date{font-size:14px;margin-bottom:12px}.cz-letter h1{font-size:clamp(21px,5.5vw,30px)}.cz-letter-intro{margin-top:35px;padding-bottom:32px}.cz-letter-body{padding-top:32px}.cz-letter-body p{margin-bottom:22px}}
+</style></head><body>
+<header class="cz-header">
+
+    <nav class="cz-navbar" aria-label="Main navigation">
+
+        <a href="/" class="cz-logo">cezonal</a>
+
+        <ul class="cz-nav-links" id="czNavLinks">
+
+            <li>
+                <a href="/">Home</a>
+            </li>
+
+            <li><a href="/culture">Culture</a></li>
+
+            <li><a href="/careers">Careers</a></li>
+
+            <li>
+                <a href="/investor-relations">Investors</a>
+            </li>
+
+            <li>
+                <a href="/investor-relations/impact">Impact</a>
+            </li>
+
+            <li><a href="/contact">Contact</a></li>
+
+        </ul>
+
+        <button class="cz-menu-btn"
+                id="czMenuBtn"
+                type="button"
+                aria-label="Open menu"
+                aria-expanded="false"
+                aria-controls="czNavLinks">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </nav>
+
+</header>
+<main class="cz-letter">
+<header class="cz-letter-heading"><img src="founder.webp" alt="Sundar Reddy"><div><p class="cz-letter-date">18th December 2026</p><h1>A note from our Founder,<br>Sundar Reddy</h1></div></header>
+<p class="cz-letter-intro">A letter from Sundar on the purpose behind Cezonal, the businesses we are building, and the future we aspire to create together.</p>
+<article class="cz-letter-body">
+<p>Dear colleagues, partners, customers and well-wishers,</p>
+<p>Every meaningful business begins with a question: how can we make life a little better for someone else? For us, that question is at the heart of Cezonal. We believe technology should simplify everyday life, bring people closer to opportunities, and make essential services more accessible.</p>
+<p>Through Cezoo and Foodnati, we are working towards that belief in practical ways. Whether it is helping a family access everyday essentials or connecting someone with their favourite local restaurant, our purpose is to make ordinary moments easier.</p>
+<p>Building a business is about much more than building an application. Behind every order are people — customers who place their trust in us, local businesses working towards their ambitions, and delivery partners striving to provide for their families. Their experiences must guide the decisions we make.</p>
+<p>We are still building, still learning, and still discovering how much better we can become. Growth matters, but so does the way we grow. We want to earn trust through consistency, take responsibility when things go wrong, and create opportunities that benefit the communities we serve.</p>
+<p>My aspiration for Cezonal is to build an organisation that is bigger than any individual. An organisation where curiosity is encouraged, integrity guides decisions, and people have the freedom to challenge existing ideas. Technology will continue to evolve, but our commitment to serving people must remain constant.</p>
+<p>Cezonal brings our businesses together under a shared purpose. Each business has its own identity, its own challenges and its own opportunities. What connects them is our ambition to solve real problems and build lasting value.</p>
+<p>We do not measure our future solely by how far we can expand. We also measure it by how thoughtfully we can serve, how responsibly we can innovate, and how much trust we can earn along the way.</p>
+<p>Cezonal isn’t just a name. It’s a mission statement.</p>
+<p>It is a reminder that our work is never truly finished. There will always be something to improve, someone to listen to, and a better way to move forward.</p>
+<p>To everyone who chooses to build, work and grow with us, thank you. I look forward to the journey ahead and to what we can create together.</p>
+<p>Sundar Reddy</p>
+</article></main>
+<footer class="cz-footer">
+ <div class="cz-footer-inner">
+  <a class="cz-footer-logo" href="/">cezonal</a>
+  <div class="cz-footer-group"><h2>Our businesses</h2><a href="https://cezoo.co.in/">Cezoo</a><a href="https://foodnati.com/">Foodnati</a></div>
+  <div class="cz-footer-group"><h2>About</h2><a href="/culture">Culture</a><a href="/careers">Careers</a><a href="/investor-relations">Investors</a><a href="/investor-relations/impact">Impact</a><a href="/blog">Blog</a><a href="/brand-resources">Brand resources</a></div>
+  <div class="cz-footer-group"><h2>Get in touch</h2><a href="/contact">Contact</a></div>
+ </div>
+ <div class="cz-footer-bottom"><div class="cz-footer-legal"><span>© 2026 Cezonal Solutions Private Limited.</span><a href="/privacy">Privacy policy</a><a href="/terms">Terms</a></div></div>
+</footer>
+<script>
+
+const czMenuBtn =
+    document.getElementById('czMenuBtn');
+
+const czNavLinks =
+    document.getElementById('czNavLinks');
+
+function czCloseMenu() {
+
+    czMenuBtn.classList.remove('active');
+    czNavLinks.classList.remove('active');
+
+    czMenuBtn.setAttribute(
+        'aria-expanded', 'false'
+    );
+
+    czMenuBtn.setAttribute(
+        'aria-label', 'Open menu'
+    );
+
+}
+
+czMenuBtn.addEventListener('click', function () {
+
+    const isOpen =
+        czMenuBtn.classList.toggle('active');
+
+    czNavLinks.classList.toggle(
+        'active', isOpen
+    );
+
+    czMenuBtn.setAttribute(
+        'aria-expanded', String(isOpen)
+    );
+
+    czMenuBtn.setAttribute(
+        'aria-label',
+        isOpen ? 'Close menu' : 'Open menu'
+    );
+
+});
+
+czNavLinks.querySelectorAll('a').forEach(link => {
+
+    link.addEventListener('click', czCloseMenu);
+
+});
+
+document.addEventListener('click', event => {
+
+    if (!event.target.closest('.cz-header')) {
+
+        czCloseMenu();
+
+    }
+
+});
+
+document.addEventListener('keydown', event => {
+
+    if (event.key === 'Escape') {
+
+        czCloseMenu();
+
+    }
+
+});
+
+window.addEventListener('resize', () => {
+
+    if (window.innerWidth > 1000) {
+
+        czCloseMenu();
+
+    }
+
+});
+
+</script>
+</body></html>
