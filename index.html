@@ -673,6 +673,20 @@ button, a {
 .cz-more-stack { padding:0; margin:0; }
 .cz-more-card { margin:0; }
 @media(max-width:600px){.cz-more-title{padding:16px 5%;}}
+
+/* CEZONAL FOOTER */
+.cz-footer { background:#f6f7f9; color:#111; }
+.cz-footer-inner { width:85.5%; max-width:1600px; margin:auto; padding:34px 0 38px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; align-items:start; }
+.cz-footer-logo { font-size:40px; font-weight:800; letter-spacing:-2.6px; line-height:1; color:#111; text-decoration:none; width:max-content; }
+.cz-footer-group h2 { font-size:18px; font-weight:600; margin:0 0 10px; }
+.cz-footer-group a { display:block; width:fit-content; color:#646b78; font-size:18px; line-height:1.5; margin:0 0 8px; text-decoration:none; }
+.cz-footer-group a:hover,.cz-footer-legal a:hover { color:#111; text-decoration:underline; }
+.cz-footer-bottom { background:#fff; }
+.cz-footer-legal { width:85.5%; max-width:1600px; margin:auto; padding:34px 0; display:flex; flex-wrap:wrap; align-items:center; gap:12px 26px; font-size:13px; color:#444; }
+.cz-footer-legal a { color:inherit; text-decoration:none; }
+@media(max-width:1000px){.cz-footer-inner,.cz-footer-legal{width:90%}}
+@media(max-width:600px){.cz-footer-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px;padding:30px 0}.cz-footer-logo{grid-column:1/-1;font-size:34px}.cz-footer-group h2,.cz-footer-group a{font-size:15px}.cz-footer-legal{padding:24px 0;gap:12px 20px;font-size:12px}.cz-footer-legal span{flex-basis:100%}}
+
 </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
@@ -873,6 +887,17 @@ button, a {
 <article class="cz-more-card" style="--cz-index:3;z-index:4" data-tone="0" tabindex="0"><small>04</small><h3>Partner Services</h3><p>Supporting restaurant and delivery partners as they grow.</p></article>
 </div></div></section>
 </main>
+
+<footer class="cz-footer">
+ <div class="cz-footer-inner">
+  <a class="cz-footer-logo" href="/">cezonal</a>
+  <div class="cz-footer-group"><h2>Our businesses</h2><a href="https://cezoo.co.in/">Cezoo</a><a href="https://foodnati.com/">Foodnati</a></div>
+  <div class="cz-footer-group"><h2>About</h2><a href="/culture">Culture</a><a href="/careers">Careers</a><a href="/investor-relations">Investors</a><a href="/investor-relations/impact">Impact</a><a href="/blog">Blog</a><a href="/brand-resources">Brand resources</a></div>
+  <div class="cz-footer-group"><h2>Get in touch</h2><a href="/contact">Contact</a></div>
+ </div>
+ <div class="cz-footer-bottom"><div class="cz-footer-legal"><span>© 2026 Cezonal Solutions Private Limited.</span><a href="/privacy">Privacy policy</a><a href="/terms">Terms</a></div></div>
+</footer>
+
 
 <script>
 
