@@ -672,13 +672,28 @@ button, a {
 @media(max-width:600px){.cz-more{--cz-nav:70px;padding:20px 0 40px}.cz-more-title{padding:16px 0 20px}.cz-more-card{top:calc(var(--cz-nav) + 85px + var(--cz-index)*10px);min-height:260px;padding:35px 7%}}
 @media(max-height:550px),(prefers-reduced-motion:reduce){.cz-more-title,.cz-more-card{position:relative;top:auto}}
 
-/* Flush service stack: no outer margins or gaps between cards. */
+/* Flush mobile service stack; desktop spacing restored below. */
 .cz-more { padding:0; margin:0; }
 .cz-more-inner { width:100%; max-width:none; margin:0; }
 .cz-more-title { padding:20px 7.25%; margin:0; }
 .cz-more-stack { padding:0; margin:0; }
 .cz-more-card { margin:0; }
 @media(max-width:600px){.cz-more-title{padding:16px 5%;}}
+
+/* Desktop service spacing, aligned with the other sections. */
+@media(min-width:601px){
+ .cz-more{padding:40px 0 70px}
+ .cz-more-inner{width:85.5%;max-width:1600px;margin:auto}
+ .cz-more-title{padding:20px 0 28px}
+ .cz-more-card{margin-bottom:24px}
+ .cz-more-card:last-child{margin-bottom:0}
+}
+@media(min-width:601px) and (max-width:1000px){.cz-more-inner{width:90%}}
+
+/* Keep the final service pinned before releasing to the footer. */
+@media (min-height:551px) and (prefers-reduced-motion:no-preference) {
+ .cz-more-stack::after { content:""; display:block; height:clamp(120px, 30vh, 260px); pointer-events:none; }
+}
 
 /* CEZONAL FOOTER */
 .cz-footer { background:#f6f7f9; color:#111; }
@@ -1179,7 +1194,18 @@ czCultureImage.addEventListener('click', function(event) {
    clearTimeout(timer); timer = setTimeout(reset, 450);
  }
  cards.forEach(card => {
-   card.addEventListener('click', () => { reset(); activate(card); });
+   card.addEventListener('pointermove', e => {
+     if(active !== card && e.pointerType === 'mouse' && matchMedia('(hover:hover) and (pointer:fine)').matches){
+       clearTimeout(timer); reset(); tone = tone % 2 + 1; active = card; card.dataset.tone = String(tone);
+     }
+   });
+   card.addEventListener('pointerleave', e => {
+     if(e.pointerType === 'mouse' && active === card){clearTimeout(timer); reset();}
+   });
+   card.addEventListener('click', e => {
+     if(e.pointerType === 'mouse' && matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+     reset(); activate(card);
+   });
    card.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reset(); activate(card); } });
  });
 
