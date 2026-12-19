@@ -732,7 +732,6 @@ html,body {touch-action:pan-x pan-y;}
 
 .cz-day-mark path { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .cz-day-mark.cz-drawn .cz-day-circle { animation: czDrawDay 1.15s ease-in-out forwards; }
-.cz-day-mark.cz-drawn .cz-day-underline { animation: czDrawDay .35s ease-out 1.15s forwards; }
 @keyframes czDrawDay { to { stroke-dashoffset: 0; } }
 @media(prefers-reduced-motion:reduce){.cz-day-mark path{stroke-dashoffset:0;animation:none!important}}
 
@@ -741,6 +740,27 @@ html,body {touch-action:pan-x pan-y;}
 .cz-culture-hero-copy p{font-size:min(38px,2.35vw);}
 .cz-culture-hero-copy h1{font-size:min(76px,4.45vw);}
 @media(max-width:600px){.cz-culture-hero-copy p{font-size:4.25vw;}.cz-culture-hero-copy h1{font-size:7.1vw;}}
+
+
+.cz-values{width:85.5%;max-width:1600px;margin:auto;padding:45px 0 100px;border-bottom:1px solid #ddd}.cz-values h2,.cz-values h3{font-size:clamp(28px,3vw,48px);font-weight:600;line-height:1.35;letter-spacing:-.025em}.cz-values p{font-size:clamp(16px,1.4vw,22px);line-height:1.55;color:#454b59;margin-top:30px}.cz-values-journey{width:100%;height:auto;display:block;margin:65px 0 0}.cz-values-pair{display:grid;grid-template-columns:1fr 1fr;gap:15%;align-items:start}.cz-values-pair>div:nth-child(2){margin-top:130px}.cz-values-team{display:grid;grid-template-columns:1.1fr 1fr;gap:10%;align-items:center;margin-top:100px}.cz-values-team svg.cz-team-art{width:100%;height:auto}.cz-values .cz-day-mark svg{inset:-16% -7%;height:138%}@media(max-width:1000px){.cz-values{width:90%}}@media(max-width:600px){.cz-values{padding:25px 0 55px}.cz-values-journey{margin:30px 0}.cz-values-pair,.cz-values-team{grid-template-columns:1fr;gap:35px}.cz-values-pair>div:nth-child(2){margin-top:0}.cz-values-team{margin-top:55px}.cz-values p{margin-top:22px}}
+
+
+.cz-values{padding-top:45px}.cz-journey-art{position:relative;height:clamp(280px,37vw,590px);margin-top:65px;pointer-events:none}.cz-journey-art img{position:absolute;width:23%;height:auto;object-fit:contain;filter:grayscale(1)}.cz-journey-1{left:2%;top:0}.cz-journey-2{left:30%;top:12%}.cz-journey-3{left:56%;top:36%}.cz-journey-4{right:2%;top:65%}.cz-values-pair{position:relative;grid-template-columns:1fr 1fr;gap:15%;margin-top:clamp(-240px,-15vw,-90px)}.cz-values-pair>div:first-child{max-width:510px}.cz-values-pair>div:nth-child(2){margin-top:clamp(240px,26vw,420px);max-width:510px}.cz-values-team img.cz-team-art{width:100%;height:auto;object-fit:contain;filter:grayscale(1)}
+@media(max-width:600px){.cz-journey-art{display:contents}.cz-values{display:flex;flex-direction:column;padding-top:25px}.cz-values-pair{display:contents}.cz-journey-art img{position:static;width:72%;max-width:260px;align-self:center;margin:28px auto;display:block}.cz-journey-art .cz-journey-1{order:1}.cz-journey-art .cz-journey-3{order:3}.cz-journey-art .cz-journey-2,.cz-journey-art .cz-journey-4{display:none}.cz-values-pair>div:first-child{order:2}.cz-values-pair>div:nth-child(2){order:4;margin-top:0}.cz-values-team{order:5;display:block;margin-top:55px}.cz-values-team img.cz-team-art{display:none}.cz-values h3{font-size:clamp(22px,6vw,30px)}.cz-values h2{font-size:clamp(23px,6vw,30px)}}
+/* Full handwritten outline, with clearance around the lettering. */
+.cz-day-mark svg,.cz-values .cz-day-mark svg{inset:auto;left:-8%;top:-17%;width:116%;height:137%;overflow:visible;}
+.cz-day-mark path{stroke-dasharray:1 1;stroke-dashoffset:1;stroke-linejoin:round;}
+.cz-day-mark.cz-drawn .cz-day-circle{animation:czDrawDay 1.15s ease-in-out forwards;}
+@media(prefers-reduced-motion:reduce){.cz-day-mark path{stroke-dashoffset:0;animation:none!important}}
+
+/* Complete outline: generous clearance and solid final stroke. */
+.cz-day-mark, .cz-day-one h2, .cz-values h3 { overflow:visible; }
+.cz-day-mark svg,.cz-values .cz-day-mark svg { left:-9%;top:-28%;width:118%;height:158%;overflow:visible; }
+.cz-day-mark path { stroke-dasharray:1 1;stroke-dashoffset:1; }
+.cz-day-mark.cz-drawn .cz-day-circle { animation:czDrawComplete 1.15s ease-in-out forwards; }
+@keyframes czDrawComplete { 0% {stroke-dashoffset:1;} 99% {stroke-dashoffset:0;stroke-dasharray:1 1;} 100% {stroke-dashoffset:0;stroke-dasharray:none;} }
+.cz-day-mark path.cz-ink-finished { animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important; }
+@media(prefers-reduced-motion:reduce){.cz-day-mark path{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important;}}
 
 </style>
 
@@ -804,7 +824,7 @@ html,body {touch-action:pan-x pan-y;}
             <h1 id="czCulturePrinciple">Never stop getting better</h1>
         </div>
     </section>
-<section class="cz-day-one" aria-labelledby="czDayTitle"><div><h2 id="czDayTitle">At Cezonal, it is <span class="cz-day-mark">always Day 1<svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M18 43 C-8 13 58 2 145 5 C232 8 303 24 290 44 C278 65 190 77 103 68 C48 63 8 53 18 43 " pathLength="1" class="cz-day-circle" fill="none" stroke="#5279e8" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="M48 72 Q160 80 267 74" pathLength="1" class="cz-day-underline" fill="none" stroke="#5279e8" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></span></h2>
+<section class="cz-day-one" aria-labelledby="czDayTitle"><div><h2 id="czDayTitle">At Cezonal, it is <span class="cz-day-mark">always Day 1<svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M150 8 C225 8 290 20 290 38 C290 58 225 69 150 69 C75 69 10 57 10 38 C10 19 75 8 150 8 Z" pathLength="1" class="cz-day-circle" fill="none" stroke="#5279e8" stroke-width="2" stroke-linecap="round"/></svg></span></h2>
 <p>Every new day brings an opportunity to learn, innovate, and build something better than yesterday.</p>
 <p>Our journey with Foodnati began on 14th September 2026, when two friends came together with a simple idea. We wanted to make food more accessible and connect people with their favourite local restaurants.</p>
 <p>What began as a small idea gradually became a shared ambition to solve everyday problems through technology, determination, and continuous learning.</p>
@@ -818,6 +838,7 @@ html,body {touch-action:pan-x pan-y;}
 <path d="M196 99q-4-42 35-43q37 0 37 43l-6 23q-11 21-31 21t-31-21z" fill="white"/><path d="M196 99q-11-32 10-46q17-17 43-5q26 10 20 48l-12-19q-27 4-41-10z" fill="#999"/>
 <path d="M86 101h2m25 0h2m-20 22q7 5 14-1m108-21h2m25 0h2m-20 22q7 5 14-1"/><path d="M55 205q-7 37 14 50l63 9 4-19-48-15-2-29m193 4q7 37-14 50l-57 9-5-19 44-15 2-29" fill="white"/>
 <path d="M26 277h288v12H26z" fill="#ccc"/><path d="M42 290v48m256-48v48"/><path d="M114 213h111l-12 60h-88z" fill="#aaa"/><path d="M112 273h114v5H112z" fill="#eee"/><circle cx="170" cy="243" r="6" fill="#eee"/><path d="M28 338h284" stroke="#bbb" stroke-width="2"/></svg></section>
+<section class="cz-values" aria-labelledby="czValuesTitle"><h2 id="czValuesTitle">If you are part of Cezonal, or are considering joining us, here is what we believe...</h2><div class="cz-journey-art"><img class="cz-journey-1" src="culture/1.webp" alt="" decoding="async"><img class="cz-journey-2" src="culture/2.webp" alt="" decoding="async"><img class="cz-journey-3" src="culture/3.webp" alt="" decoding="async"><img class="cz-journey-4" src="culture/4.webp" alt="" decoding="async"></div><div class="cz-values-pair"><div><h3>Great things begin<br>when we step beyond<br><span class="cz-day-mark">our comfort zone<svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M150 8 C225 8 290 20 290 38 C290 58 225 69 150 69 C75 69 10 57 10 38 C10 19 75 8 150 8 Z" pathLength="1" class="cz-day-circle" fill="none" stroke="#5279e8" stroke-width="2" stroke-linecap="round"/></svg></span></h3><p>Building something meaningful takes patience, curiosity, and courage. At Cezonal, we encourage ourselves to ask better questions, take on new challenges, and learn from our mistakes. Growth comes from trying what we have not tried before.</p></div><div><h3>Make your work<br><span class="cz-day-mark">mean something<svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M150 8 C225 8 290 20 290 38 C290 58 225 69 150 69 C75 69 10 57 10 38 C10 19 75 8 150 8 Z" pathLength="1" class="cz-day-circle" fill="none" stroke="#5279e8" stroke-width="2" stroke-linecap="round"/></svg></span></h3><p>There is a special satisfaction in creating something that makes everyday life better. Whether we are helping a customer, supporting a local business, or improving our technology, every contribution matters. Take ownership of the opportunity to make a difference.</p></div></div><div class="cz-values-team"><div><h3><span class="cz-day-mark">Together<svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M150 8 C225 8 290 20 290 38 C290 58 225 69 150 69 C75 69 10 57 10 38 C10 19 75 8 150 8 Z" pathLength="1" class="cz-day-circle" fill="none" stroke="#5279e8" stroke-width="2" stroke-linecap="round"/></svg></span> we go further</h3><p>Our shared purpose is bigger than any individual achievement. We believe in supporting one another, sharing knowledge, and being honest with our teammates.</p><p>We celebrate collective progress and respect the people who make it possible. When we work together with trust and accountability, we build a stronger Cezonal.</p></div><img class="cz-team-art" src="culture/5.webp" alt="Teamwork illustration" loading="lazy"></div></section>
 </main>
 
 <footer class="cz-footer">
@@ -920,14 +941,10 @@ for (const type of ['gesturestart','gesturechange','gestureend']) {
 </script>
 <script>
 (() => {
- const mark = document.querySelector('.cz-day-mark');
- if (!mark) return;
- const draw = () => mark.classList.add('cz-drawn');
- if (!('IntersectionObserver' in window)) { draw(); return; }
- const observer = new IntersectionObserver(entries => {
-  if (entries.some(entry => entry.isIntersecting)) { draw(); observer.disconnect(); }
- }, {threshold: 0.5});
- observer.observe(mark);
+ const marks = document.querySelectorAll('.cz-day-mark');
+ if (!('IntersectionObserver' in window)) { marks.forEach(mark => mark.classList.add('cz-drawn')); return; }
+ const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if(entry.isIntersecting){entry.target.classList.add('cz-drawn');observer.unobserve(entry.target);} }); }, {threshold:0.5});
+ marks.forEach(mark => observer.observe(mark));
 })();
 </script>
 <script>
@@ -937,6 +954,11 @@ for (const type of ['gesturestart','gesturechange','gestureend']) {
  function fit(){for(const el of lines){el.style.fontSize=''; const size=parseFloat(getComputedStyle(el).fontSize); const range=document.createRange();range.selectNodeContents(el);const width=range.getBoundingClientRect().width; if(width>copy.clientWidth-2)el.style.fontSize=(size*(copy.clientWidth-2)/width)+'px';}}
  fit(); window.addEventListener('resize',fit); if(document.fonts)document.fonts.ready.then(fit);
 })();
+</script>
+<script>
+document.querySelectorAll('.cz-day-mark path').forEach(path => {
+ path.addEventListener('animationend', () => path.classList.add('cz-ink-finished'), {once:true});
+});
 </script>
 </body>
 </html>
