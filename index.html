@@ -621,6 +621,9 @@ button, a {
 .cz-brand-cezoo.cz-brand-tapped .cz-business-brand { background: #16a34a; }
 .cz-brand-foodnati.cz-brand-tapped .cz-business-brand { background: #e83e8c; }
 
+.cz-brand-pos .cz-business-logo{font-family:'B612',sans-serif;font-weight:700;font-size:clamp(28px,4vw,64px)}
+@media(hover:hover){.cz-brand-pos:hover .cz-business-brand{background:#2563eb}}
+.cz-brand-pos.cz-brand-tapped .cz-business-brand,.cz-brand-pos:focus-visible .cz-business-brand{background:#2563eb}
 /* Vision and mission */
 .cz-vision-section { background:#fff; padding:90px 0; }
 .cz-vision-inner { width:85.5%; max-width:1600px; margin:auto; display:grid; grid-template-columns:1fr 1fr; gap:9%; align-items:center; }
@@ -690,7 +693,7 @@ button, a {
 
 </style>
 
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Bungee&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -852,6 +855,11 @@ button, a {
                     <p>Foodnati connects people with their favourite local restaurants, making food delivery simple and accessible.</p>
                     <a class="cz-business-learn" href="https://foodnati.com/">Learn more</a>
                 </article>
+                <article class="cz-business-card cz-brand-pos" id="billing-pos">
+                    <div class="cz-business-brand"><span class="cz-business-logo">Billing POS</span><span class="cz-business-company">A CEZONAL COMPANY</span></div>
+                    <h3>Smarter billing for everyday business</h3>
+                    <p>Billing POS helps businesses simplify billing, manage sales and streamline everyday operations.</p>
+                </article>
             </div>
         </div>
     </section>
@@ -892,7 +900,7 @@ button, a {
 <footer class="cz-footer">
  <div class="cz-footer-inner">
   <a class="cz-footer-logo" href="/">cezonal</a>
-  <div class="cz-footer-group"><h2>Our businesses</h2><a href="https://cezoo.co.in/">Cezoo</a><a href="https://foodnati.com/">Foodnati</a></div>
+  <div class="cz-footer-group"><h2>Our businesses</h2><a href="https://cezoo.co.in/">Cezoo</a><a href="https://foodnati.com/">Foodnati</a><a href="#billing-pos">Billing POS</a></div>
   <div class="cz-footer-group"><h2>About</h2><a href="/culture">Culture</a><a href="/careers">Careers</a><a href="/investor-relations">Investors</a><a href="/investor-relations/impact">Impact</a><a href="/blog">Blog</a><a href="/brand-resources">Brand resources</a></div>
   <div class="cz-footer-group"><h2>Get in touch</h2><a href="/contact">Contact</a></div>
  </div>
