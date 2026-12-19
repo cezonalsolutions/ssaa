@@ -830,6 +830,11 @@ a[href="mailto:hr@cezonalsolutions.com"],a[href="mailto:hr@cezonalsolutions.com"
 
 .cz-ir-stats{width:85.5%;max-width:1600px;margin:auto;display:grid;grid-template-columns:1fr 1fr;padding:65px 0;gap:30px;text-align:center;color:#111}.cz-ir-stat strong{display:block;font-size:clamp(20px,3.6vw,54px);font-weight:600;letter-spacing:-.035em;white-space:nowrap}.cz-ir-stat+ .cz-ir-stat{border-left:1px solid #ddd}@media(max-width:650px){.cz-ir-stats{width:90%;gap:12px;padding:35px 0}.cz-ir-stat strong{font-size:clamp(14px,4.1vw,26px)}}
 .cz-ir-brand{cursor:default;}
+
+/* Touch devices: tap a brand to toggle its original colour. */
+.cz-ir-brand{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.cz-ir-food.cz-ir-brand-color{background:#e83e8c!important;}
+.cz-ir-grocery.cz-ir-brand-color{background:#16a34a!important;}
 </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
@@ -1018,5 +1023,15 @@ for (const type of ['gesturestart','gesturechange','gestureend']) {
  playBackground();
 })();
 </script>
-<script>const irHero=document.querySelector('.cz-ir-hero');irHero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')irHero.classList.toggle('cz-ir-hover',!e.target.closest('.cz-ir-panel'));});irHero.addEventListener('pointerleave',()=>irHero.classList.remove('cz-ir-hover'));</script><script>document.getElementById('czIrSubscribe').addEventListener('submit',function(e){e.preventDefault();const status=this.querySelector('.cz-ir-sub-status');status.hidden=false;status.textContent='Email subscriptions are not available yet.';});</script></body>
+<script>const irHero=document.querySelector('.cz-ir-hero');irHero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')irHero.classList.toggle('cz-ir-hover',!e.target.closest('.cz-ir-panel'));});irHero.addEventListener('pointerleave',()=>irHero.classList.remove('cz-ir-hover'));</script><script>document.getElementById('czIrSubscribe').addEventListener('submit',function(e){e.preventDefault();const status=this.querySelector('.cz-ir-sub-status');status.hidden=false;status.textContent='Email subscriptions are not available yet.';});</script><script>
+(function(){
+ document.querySelectorAll('.cz-ir-business .cz-ir-brand').forEach(function(brand){
+  brand.addEventListener('click',function(){
+   if(window.matchMedia('(hover: none), (pointer: coarse)').matches || navigator.maxTouchPoints > 0){
+    brand.classList.toggle('cz-ir-brand-color');
+   }
+  });
+ });
+})();
+</script></body>
 </html>
