@@ -659,7 +659,7 @@ button, a {
 @media(prefers-reduced-motion:reduce) { .cz-culture-image img,.cz-culture-link { transition:none; } }
 
 
-/* OUR MORE SERVICES — photographic grid */
+/* OUR MORE SERVICES � photographic grid */
 .cz-more{padding:55px 0 90px}
 .cz-more-inner{width:85.5%;max-width:1600px;margin:auto}
 .cz-more-title{font-size:clamp(30px,3.2vw,52px);font-weight:500;letter-spacing:-.035em;margin-bottom:36px}
@@ -857,7 +857,13 @@ a[href="mailto:hr@cezonalsolutions.com"],a[href="mailto:hr@cezonalsolutions.com"
 .cz-ir-subscribe input[type="email"]::selection{background:#dedede;color:#111;}
 @media(max-width:600px){.cz-ir-subscribe input[type="email"]{font-size:16px;}}
 </style>
-</head>
+<style>
+.cz-ir-subscribe button{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;-webkit-tap-highlight-color:transparent;}
+.cz-ir-subscribe button:disabled{opacity:1;cursor:default;}
+.cz-sub-spinner{display:block;width:20px;height:20px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:czSubSpin .65s linear infinite;}
+.cz-sub-icon{width:23px;height:23px;display:block;}
+@keyframes czSubSpin{to{transform:rotate(360deg)}}
+</style></head>
 
 <body>
 
@@ -915,7 +921,7 @@ a[href="mailto:hr@cezonalsolutions.com"],a[href="mailto:hr@cezonalsolutions.com"
   <div class="cz-footer-group"><h2>About</h2><a href="culture.html">Culture</a><a href="careers.html">Careers</a><a href="investor-relations.html">Investors</a></div>
   <div class="cz-footer-group"><h2>Get in touch</h2><a href="contact.html">Contact</a></div>
  </div>
- <div class="cz-footer-bottom"><div class="cz-footer-legal"><span>© 2026 Cezonal Solutions Private Limited.</span><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a></div></div>
+ <div class="cz-footer-bottom"><div class="cz-footer-legal"><span>� 2026 Cezonal Solutions Private Limited.</span><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a></div></div>
 </footer>
 
 
@@ -1023,7 +1029,28 @@ for (const type of ['gesturestart','gesturechange','gestureend']) {
  playBackground();
 })();
 </script>
-<script>const irHero=document.querySelector('.cz-ir-hero');irHero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')irHero.classList.toggle('cz-ir-hover',!e.target.closest('.cz-ir-panel'));});irHero.addEventListener('pointerleave',()=>irHero.classList.remove('cz-ir-hover'));</script><script>document.getElementById('czIrSubscribe').addEventListener('submit',function(e){e.preventDefault();const status=this.querySelector('.cz-ir-sub-status');status.hidden=false;status.textContent='Email subscriptions are not available yet.';});</script><script>
+<script>const irHero=document.querySelector('.cz-ir-hero');irHero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')irHero.classList.toggle('cz-ir-hover',!e.target.closest('.cz-ir-panel'));});irHero.addEventListener('pointerleave',()=>irHero.classList.remove('cz-ir-hover'));</script><script>
+(function(){
+ const form=document.getElementById('czIrSubscribe'),button=form.querySelector('button'),input=form.querySelector('input');
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ form.addEventListener('submit',async function(e){
+  e.preventDefault(); if(button.disabled)return;
+  const email=input.value.trim(); if(!form.reportValidity())return;
+  button.style.width=button.getBoundingClientRect().width+'px';
+  button.style.height=button.getBoundingClientRect().height+'px';
+  button.disabled=true;input.readOnly=true;button.setAttribute('aria-busy','true');button.setAttribute('aria-label','Subscribing');
+  button.innerHTML='<span class="cz-sub-spinner" aria-hidden="true"></span>';
+  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),30000);
+  try{
+   const response=await fetch('https://cezonal.onrender.com/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email}),signal:controller.signal});
+   const data=await response.json();
+   if(!response.ok||data.success===false||data.error)throw new Error('Subscription failed');
+   button.setAttribute('aria-label','Subscribed');button.innerHTML='<svg class="cz-sub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';input.value='';await wait(1500);
+  }catch(error){button.setAttribute('aria-label','Subscription failed. Try again');button.innerHTML='<svg class="cz-sub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';await wait(1500);}
+  finally{clearTimeout(timeout);button.textContent='Subscribe';button.disabled=false;input.readOnly=false;button.removeAttribute('aria-busy');button.removeAttribute('aria-label');button.style.width='';button.style.height='';}
+ });
+})();
+</script><script>
 (function(){
  document.querySelectorAll('.cz-ir-business .cz-ir-brand').forEach(function(brand){
   brand.addEventListener('click',function(){
@@ -1034,4 +1061,4 @@ for (const type of ['gesturestart','gesturechange','gestureend']) {
  });
 })();
 </script></body>
-</html>
+<script>'undefined'=== typeof _trfq || (window._trfq = []);'undefined'=== typeof _trfd && (window._trfd=[]),_trfd.push({'tccl.baseHost':'secureserver.net'},{'ap':'cpsh-oh'},{'server':'sg2plzcpnl508175'},{'dcenter':'sg2'},{'cp_id':'10915025'},{'cp_cl':'8'}) // Monitoring performance to make your website faster. If you want to opt-out, please contact web hosting support.</script><script src='https://img1.wsimg.com/traffic-assets/js/tccl.min.js'></script></html>
